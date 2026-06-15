@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" text="" icon="arrow-back-outline" />
+    </ion-buttons>
+    <ion-title>À propos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">À propos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="about-container">
+    <div class="about-hero">
+      <ion-icon name="leaf-outline" class="about-icon" />
+      <h2 class="about-name">Serene</h2>
+      <p class="about-version">Version {{ appVersion }}</p>
+    </div>
+
+    <div class="about-section">
+      <h3 class="about-title">Minuteur de méditation minimaliste</h3>
+      <p class="about-text">
+        Serene est une application de méditation pensée selon les principes du
+        <strong>digital minimalism</strong>. Pas de courbe d'apprentissage, pas
+        d'autorisations superflues, pas de distractions. Juste un minuteur,
+        des ambiances sonores et votre pratique.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h3 class="about-title">Philosophie</h3>
+      <p class="about-text">
+        Chaque option, chaque bouton, chaque paramètre supplémentaire augmente
+        la charge mentale de l'utilisateur. Une interface dépouillée réduit ce
+        coût et permet de se concentrer sur l'essentiel — la méditation.
+      </p>
+    </div>
+
+    <div class="about-footer">
+      <p>Fait avec soin pour votre tranquillité.</p>
+    </div>
+  </div>
+</ion-content>
