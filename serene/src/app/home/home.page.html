@@ -1,20 +1,64 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Serene</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Serene</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="home-container">
+    <!-- Hero section -->
+    <div class="hero">
+      <h2 class="hero-subtitle">Minuteur de méditation</h2>
+      <p class="hero-tagline">Respirez. Concentrez-vous. Méditez.</p>
+    </div>
+
+    <!-- Main CTA -->
+    <div class="cta-section">
+      <button class="cta-button" (click)="startSession()" id="btn-start">
+        <ion-icon name="play-circle-outline" />
+        <span>Commencer</span>
+      </button>
+    </div>
+
+    <!-- Stats summary -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <ion-icon name="ribbon-outline" class="stat-icon" />
+        <span class="stat-value">{{ totalSessions }}</span>
+        <span class="stat-label">Sessions</span>
+      </div>
+      <div class="stat-card">
+        <ion-icon name="flame-outline" class="stat-icon" />
+        <span class="stat-value">{{ streak }}</span>
+        <span class="stat-label">Jours consécutifs</span>
+      </div>
+      <div class="stat-card">
+        <ion-icon name="time-outline" class="stat-icon" />
+        <span class="stat-value">{{ totalMinutes }}</span>
+        <span class="stat-label">Minutes</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+      <button class="nav-link" (click)="goTo('/history')" id="nav-history">
+        <ion-icon name="time-outline" />
+        <span>Historique</span>
+      </button>
+      <button class="nav-link" (click)="goTo('/stats')" id="nav-stats">
+        <ion-icon name="stats-chart-outline" />
+        <span>Statistiques</span>
+      </button>
+      <button class="nav-link" (click)="goTo('/settings')" id="nav-settings">
+        <ion-icon name="settings-outline" />
+        <span>Réglages</span>
+      </button>
+    </nav>
   </div>
 </ion-content>
