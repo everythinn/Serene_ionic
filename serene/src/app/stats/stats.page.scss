@@ -1,0 +1,137 @@
+.stats-container {
+  padding: var(--space-4, 16px);
+}
+
+// ---------------------------------------------------------------------------
+// Section
+// ---------------------------------------------------------------------------
+
+.section {
+  margin-bottom: var(--space-8, 30px);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-tertiary-light, #777777);
+  margin: 0 0 var(--space-4, 16px);
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Weekly grid
+// ---------------------------------------------------------------------------
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2, 8px);
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: var(--space-3, 12px) var(--space-1, 4px);
+  border: 1px solid var(--color-border-light, #e1e1e1);
+  border-radius: 12px;
+  background: var(--color-surface-light, #ffffff);
+  transition: all var(--duration-fast, 150ms) var(--ease-smooth, ease);
+
+  &.active {
+    border-color: var(--color-text-primary-light, #111111);
+  }
+}
+
+.week-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-light, #e1e1e1);
+  transition: background var(--duration-fast, 150ms) var(--ease-smooth, ease);
+
+  .active & {
+    background: var(--color-text-primary-light, #111111);
+  }
+}
+
+.week-count {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary-light, #111111);
+}
+
+.week-label {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-tertiary-light, #777777);
+}
+
+// ---------------------------------------------------------------------------
+// Cards
+// ---------------------------------------------------------------------------
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3, 12px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: var(--space-5, 20px) var(--space-3, 12px);
+  border: 1px solid var(--color-border-light, #e1e1e1);
+  border-radius: 16px;
+  background: var(--color-surface-light, #ffffff);
+
+  &.span-2 {
+    grid-column: span 2;
+  }
+}
+
+.card-icon {
+  font-size: 20px;
+  color: var(--color-text-tertiary-light, #777777);
+  margin-bottom: var(--space-1, 4px);
+}
+
+.card-value {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text-primary-light, #111111);
+  line-height: 1;
+
+  &.text-sm {
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.card-label {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-tertiary-light, #777777);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}

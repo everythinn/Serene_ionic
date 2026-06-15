@@ -1,0 +1,29 @@
+.settings-container {
+  padding: var(--space-4, 16px);
+}
+
+ion-list {
+  background: transparent;
+  margin-bottom: var(--space-4, 16px);
+}
+
+ion-list-header {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-tertiary-light, #777777);
+  padding-left: 0;
+}
+
+ion-item {
+  --background: var(--color-surface-light, #ffffff);
+  --border-color: var(--color-border-light, #e1e1e1);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: var(--space-2, 8px);
+  border-radius: 12px;
+  overflow: hidden;
+}

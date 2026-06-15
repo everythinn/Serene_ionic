@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="" icon="arrow-back-outline" />
+    </ion-buttons>
+    <ion-title>Statistiques</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Statistiques</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="stats-container">
+    <!-- Weekly grid -->
+    <section class="section">
+      <h3 class="section-title">
+        <ion-icon name="calendar-outline" />
+        7 derniers jours
+      </h3>
+      <div class="week-grid">
+        @for (day of weekGrid; track day.label) {
+          <div class="week-day" [class.active]="day.hasSession">
+            <span class="week-dot"></span>
+            <span class="week-count">{{ day.count }}</span>
+            <span class="week-label">{{ day.label }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Stat cards -->
+    <section class="section">
+      <h3 class="section-title">Vue d'ensemble</h3>
+      <div class="card-grid">
+        <div class="card">
+          <ion-icon name="ribbon-outline" class="card-icon" />
+          <span class="card-value">{{ totalSessions }}</span>
+          <span class="card-label">Sessions</span>
+        </div>
+        <div class="card">
+          <ion-icon name="time-outline" class="card-icon" />
+          <span class="card-value">{{ totalMinutes }}</span>
+          <span class="card-label">Minutes totales</span>
+        </div>
+        <div class="card">
+          <ion-icon name="timer-outline" class="card-icon" />
+          <span class="card-value">{{ averageMinutes }}</span>
+          <span class="card-label">Moyenne (min)</span>
+        </div>
+        <div class="card">
+          <ion-icon name="flame-outline" class="card-icon" />
+          <span class="card-value">{{ streak }}</span>
+          <span class="card-label">Jours consécutifs</span>
+        </div>
+        <div class="card span-2">
+          <ion-icon name="musical-notes-outline" class="card-icon" />
+          <span class="card-value text-sm">{{ favoriteSound }}</span>
+          <span class="card-label">Ambiance préférée</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="" icon="arrow-back-outline" />
+    </ion-buttons>
+    <ion-title>Réglages</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Réglages</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="settings-container">
+    <!-- Appearance -->
+    <ion-list>
+      <ion-list-header>Apparence</ion-list-header>
+      <ion-item>
+        <ion-icon slot="start" [name]="settings.theme === 'dark' ? 'moon-outline' : 'sunny-outline'" />
+        <ion-label>Mode sombre</ion-label>
+        <ion-toggle
+          slot="end"
+          [checked]="settings.theme === 'dark'"
+          (ionChange)="toggleTheme($any($event))"
+          id="toggle-dark-mode"
+        />
+      </ion-item>
+    </ion-list>
+
+    <!-- Defaults -->
+    <ion-list>
+      <ion-list-header>Valeurs par défaut</ion-list-header>
+      <ion-item>
+        <ion-icon slot="start" name="time-outline" />
+        <ion-label>Durée (minutes)</ion-label>
+        <ion-select
+          [value]="settings.defaultDuration"
+          (ionChange)="changeDuration($any($event).detail.value)"
+          interface="popover"
+        >
+          <ion-select-option [value]="5">5</ion-select-option>
+          <ion-select-option [value]="10">10</ion-select-option>
+          <ion-select-option [value]="15">15</ion-select-option>
+          <ion-select-option [value]="20">20</ion-select-option>
+          <ion-select-option [value]="30">30</ion-select-option>
+          <ion-select-option [value]="45">45</ion-select-option>
+          <ion-select-option [value]="60">60</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-icon slot="start" name="musical-notes-outline" />
+        <ion-label>Ambiance</ion-label>
+        <ion-select
+          [value]="settings.defaultSound"
+          (ionChange)="changeSound($any($event).detail.value)"
+          interface="popover"
+        >
+          <ion-select-option value="silence">Silence</ion-select-option>
+          <ion-select-option value="brown-noise">Bruit brun</ion-select-option>
+          <ion-select-option value="white-noise">Bruit blanc</ion-select-option>
+          <ion-select-option value="rain">Pluie</ion-select-option>
+          <ion-select-option value="ocean">Océan</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <!-- Data -->
+    <ion-list>
+      <ion-list-header>Données</ion-list-header>
+      <ion-item button="true" (click)="confirmClear()" detail="false" id="btn-clear-data">
+        <ion-icon slot="start" name="trash-outline" color="danger" />
+        <ion-label color="danger">Supprimer toutes les sessions</ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- About -->
+    <ion-list>
+      <ion-list-header>Informations</ion-list-header>
+      <ion-item button="true" (click)="goToAbout()" detail="true" id="btn-about">
+        <ion-icon slot="start" name="information-circle-outline" />
+        <ion-label>À propos de Serene</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>
