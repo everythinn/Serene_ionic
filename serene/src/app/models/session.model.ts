@@ -7,7 +7,7 @@
  * idle → running → paused → running
  *                ↘ completed
  */
-export type TimerState = 'idle' | 'running' | 'paused' | 'completed';
+export type TimerState = 'idle' | 'preparing' | 'running' | 'paused' | 'completed';
 
 /**
  * Available ambient sounds (procedurally generated).
@@ -25,6 +25,8 @@ export interface TimerStatus {
   state: TimerState;
   minutes: number;
   seconds: number;
+  isInfinite?: boolean;
+  elapsedSeconds?: number;
 }
 
 /**
@@ -55,4 +57,6 @@ export interface Settings {
   intervalMinutes: number;
   /** Theme preference */
   theme: 'light' | 'dark';
+  /** Startup countdown delay in seconds */
+  startDelay: number;
 }
