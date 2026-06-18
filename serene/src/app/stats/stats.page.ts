@@ -2,13 +2,12 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonIcon, IonButtons, IonBackButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   ribbonOutline, timeOutline, flameOutline,
   timerOutline, musicalNotesOutline, calendarOutline,
-  arrowBackOutline,
 } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
 import { SessionService } from '../services/session.service';
@@ -21,7 +20,7 @@ import { Session } from '../models/session.model';
   imports: [
     CommonModule,
     IonHeader, IonToolbar, IonTitle, IonContent,
-    IonIcon, IonButtons, IonBackButton,
+    IonIcon,
   ],
 })
 export class StatsPage implements OnInit, OnDestroy {
@@ -44,7 +43,6 @@ export class StatsPage implements OnInit, OnDestroy {
       'timer-outline': timerOutline,
       'musical-notes-outline': musicalNotesOutline,
       'calendar-outline': calendarOutline,
-      'arrow-back-outline': arrowBackOutline,
     });
   }
 

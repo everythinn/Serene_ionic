@@ -1,2 +1,109 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// =============================================================================
+// Serene Theme System
+// Minimaliste, monochrome, typographique
+// =============================================================================
+
+// =============================================================================
+// Fonts
+// =============================================================================
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+// =============================================================================
+// Light Mode Colors
+// =============================================================================
+
+:root {
+  // Page background
+  --color-bg-light: #f6f6f6;
+  // Surface (card, bar, input)
+  --color-surface-light: #ffffff;
+  // Text primary
+  --color-text-primary-light: #111111;
+  // Text secondary
+  --color-text-secondary-light: #444444;
+  // Text tertiary (attenuated)
+  --color-text-tertiary-light: #777777;
+  // Border
+  --color-border-light: #e1e1e1;
+  // Focus (accessibility)
+  --color-focus: #8ab4ff;
+
+  // Ionic overrides — Light
+  --ion-background-color: #f6f6f6;
+  --ion-background-color-rgb: 246, 246, 246;
+  --ion-text-color: #111111;
+  --ion-text-color-rgb: 17, 17, 17;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #111111;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-font-family: var(--font-sans);
+  --ion-border-color: #e1e1e1;
+}
+
+// =============================================================================
+// Dark Mode Colors
+// =============================================================================
+
+:root.dark {
+  // Page background
+  --color-bg-light: #111111;
+  // Surface (card, bar, input)
+  --color-surface-light: #222222;
+  // Text primary
+  --color-text-primary-light: #f6f6f6;
+  // Text secondary
+  --color-text-secondary-light: #bbbbbb;
+  // Text tertiary (attenuated)
+  --color-text-tertiary-light: #888888;
+  // Border
+  --color-border-light: #333333;
+
+  // Ionic overrides — Dark
+  --ion-background-color: #111111;
+  --ion-background-color-rgb: 17, 17, 17;
+  --ion-text-color: #f6f6f6;
+  --ion-text-color-rgb: 246, 246, 246;
+  --ion-toolbar-background: #1a1a1a;
+  --ion-toolbar-color: #f6f6f6;
+  --ion-item-background: #222222;
+  --ion-card-background: #222222;
+  --ion-border-color: #333333;
+}
+
+// =============================================================================
+// Spacing Scale (4px base)
+// =============================================================================
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 30px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-12: 60px;
+  --space-14: 80px;
+}
+
+// =============================================================================
+// Animation
+// =============================================================================
+
+:root {
+  // Easing curve
+  --ease-smooth: cubic-bezier(0.2, 0, 0.4, 1);
+  // Durations
+  --duration-fast: 150ms;
+  --duration-standard: 200ms;
+  --duration-slow: 400ms;
+}

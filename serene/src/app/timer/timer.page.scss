@@ -1,0 +1,111 @@
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4, 16px);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.timer-scrollable-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+}
+
+// ---------------------------------------------------------------------------
+// Controls
+// ---------------------------------------------------------------------------
+
+.controls-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-6, 24px);
+  margin-top: var(--space-4, 16px);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4, 16px);
+}
+
+.btn-start-meditation {
+  --border-radius: 30px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  width: 100%;
+  max-width: 320px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0 auto;
+  font-size: 16px;
+  height: 56px;
+}
+
+.control-group {
+  display: flex;
+  gap: var(--space-4, 16px);
+}
+
+ion-button[shape="round"] {
+  --border-radius: 50%;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  min-width: 64px;
+  min-height: 64px;
+
+  ion-icon {
+    font-size: 28px;
+  }
+}
+
+ion-button[fill="solid"] {
+  --background: var(--color-text-primary-light, #111111);
+  --color: var(--color-bg-light, #f6f6f6);
+}
+
+ion-button[fill="outline"] {
+  --border-color: var(--color-text-primary-light, #111111);
+  --color: var(--color-text-primary-light, #111111);
+  --border-width: 1.5px;
+}
+
+// ---------------------------------------------------------------------------
+// Settings panel
+// ---------------------------------------------------------------------------
+
+.timer-settings {
+  width: 100%;
+  max-width: 480px;
+
+  ion-list {
+    background: transparent;
+    margin-bottom: var(--space-4, 16px);
+  }
+
+  ion-list-header {
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-tertiary-light, #777777);
+    padding-left: 0;
+  }
+
+  ion-item {
+    --background: var(--color-surface-light, #ffffff);
+    --border-color: var(--color-border-light, #e1e1e1);
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    margin-bottom: var(--space-2, 8px);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+}

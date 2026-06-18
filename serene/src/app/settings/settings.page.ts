@@ -5,14 +5,13 @@ import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonList, IonListHeader, IonItem, IonLabel, IonIcon,
   IonToggle, IonSelect, IonSelectOption,
-  IonButton, IonButtons, IonBackButton,
+  IonButton, IonButtons,
   AlertController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   moonOutline, sunnyOutline, timeOutline,
   musicalNotesOutline, trashOutline, informationCircleOutline,
-  arrowBackOutline,
 } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
 import { SettingsService } from '../services/settings.service';
@@ -28,7 +27,7 @@ import { Settings, AmbientSound } from '../models/session.model';
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonList, IonListHeader, IonItem, IonLabel, IonIcon,
     IonToggle, IonSelect, IonSelectOption,
-    IonButton, IonButtons, IonBackButton,
+    IonButton, IonButtons,
   ],
 })
 export class SettingsPage implements OnInit, OnDestroy {
@@ -37,6 +36,7 @@ export class SettingsPage implements OnInit, OnDestroy {
     defaultSound: 'silence',
     intervalMinutes: 0,
     theme: 'dark',
+    startDelay: 0,
   };
 
   private sub?: Subscription;
@@ -54,7 +54,6 @@ export class SettingsPage implements OnInit, OnDestroy {
       'musical-notes-outline': musicalNotesOutline,
       'trash-outline': trashOutline,
       'information-circle-outline': informationCircleOutline,
-      'arrow-back-outline': arrowBackOutline,
     });
   }
 

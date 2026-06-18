@@ -4,12 +4,11 @@ import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonList, IonItem, IonLabel, IonIcon,
   IonItemSliding, IonItemOptions, IonItemOption,
-  IonButtons, IonBackButton,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   trashOutline, checkmarkCircleOutline, closeCircleOutline,
-  timeOutline, arrowBackOutline,
+  timeOutline,
 } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
 import { SessionService } from '../services/session.service';
@@ -24,7 +23,6 @@ import { Session } from '../models/session.model';
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonList, IonItem, IonLabel, IonIcon,
     IonItemSliding, IonItemOptions, IonItemOption,
-    IonButtons, IonBackButton,
   ],
 })
 export class HistoryPage implements OnInit, OnDestroy {
@@ -37,7 +35,6 @@ export class HistoryPage implements OnInit, OnDestroy {
       'checkmark-circle-outline': checkmarkCircleOutline,
       'close-circle-outline': closeCircleOutline,
       'time-outline': timeOutline,
-      'arrow-back-outline': arrowBackOutline,
     });
   }
 
