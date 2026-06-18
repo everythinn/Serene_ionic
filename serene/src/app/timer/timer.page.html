@@ -12,125 +12,100 @@
 
       <!-- Settings (visible only when idle) -->
       @if (status.state === 'idle') {
-        <div class="timer-settings">
-          <ion-list>
-            <ion-list-header>Durée</ion-list-header>
-            <ion-item>
-              <ion-label>Minutes</ion-label>
-              <ion-select
-                [value]="timerService.duration"
-                (ionChange)="changeDuration($any($event).detail.value)"
-                interface="popover"
-              >
-                <ion-select-option [value]="0">Infini</ion-select-option>
-                <ion-select-option [value]="5">5</ion-select-option>
-                <ion-select-option [value]="10">10</ion-select-option>
-                <ion-select-option [value]="15">15</ion-select-option>
-                <ion-select-option [value]="20">20</ion-select-option>
-                <ion-select-option [value]="30">30</ion-select-option>
-                <ion-select-option [value]="45">45</ion-select-option>
-                <ion-select-option [value]="60">60</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-list>
+      <div class="timer-settings">
+        <div class="compact-settings-row">
+          <div class="compact-setting-item">
+            <span class="setting-header">Durée</span>
+            <ion-select [value]="timerService.duration" (ionChange)="changeDuration($any($event).detail.value)"
+              interface="popover" class="compact-select">
+              <ion-select-option [value]="0">Infini</ion-select-option>
+              <ion-select-option [value]="5">5 min</ion-select-option>
+              <ion-select-option [value]="10">10 min</ion-select-option>
+              <ion-select-option [value]="15">15 min</ion-select-option>
+              <ion-select-option [value]="20">20 min</ion-select-option>
+              <ion-select-option [value]="30">30 min</ion-select-option>
+              <ion-select-option [value]="45">45 min</ion-select-option>
+              <ion-select-option [value]="60">60 min</ion-select-option>
+            </ion-select>
+          </div>
 
-          <ion-list>
-            <ion-list-header>Délai de départ</ion-list-header>
-            <ion-item>
-              <ion-label>Secondes</ion-label>
-              <ion-select
-                [value]="timerService.startDelay"
-                (ionChange)="changeStartDelay($any($event).detail.value)"
-                interface="popover"
-              >
-                <ion-select-option [value]="0">Aucun</ion-select-option>
-                <ion-select-option [value]="5">5 s</ion-select-option>
-                <ion-select-option [value]="10">10 s</ion-select-option>
-                <ion-select-option [value]="15">15 s</ion-select-option>
-                <ion-select-option [value]="30">30 s</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-list>
+          <div class="compact-setting-item">
+            <span class="setting-header">Délai de départ</span>
+            <ion-select [value]="timerService.startDelay" (ionChange)="changeStartDelay($any($event).detail.value)"
+              interface="popover" class="compact-select">
+              <ion-select-option [value]="0">Aucun</ion-select-option>
+              <ion-select-option [value]="5">5 s</ion-select-option>
+              <ion-select-option [value]="10">10 s</ion-select-option>
+              <ion-select-option [value]="15">15 s</ion-select-option>
+              <ion-select-option [value]="30">30 s</ion-select-option>
+            </ion-select>
+          </div>
 
-          <ion-list>
-            <ion-list-header>Gong d'intervalle</ion-list-header>
-            <ion-item>
-              <ion-label>Répéter tous les</ion-label>
-              <ion-select
-                [value]="timerService.intervalMinutes"
-                (ionChange)="changeIntervalMinutes($any($event).detail.value)"
-                interface="popover"
-              >
-                <ion-select-option [value]="0">Aucun</ion-select-option>
-                <ion-select-option [value]="1">1 min</ion-select-option>
-                <ion-select-option [value]="2">2 min</ion-select-option>
-                <ion-select-option [value]="3">3 min</ion-select-option>
-                <ion-select-option [value]="5">5 min</ion-select-option>
-                <ion-select-option [value]="10">10 min</ion-select-option>
-                <ion-select-option [value]="15">15 min</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-list>
-
-          <ion-list>
-            <ion-list-header>Ambiance sonore</ion-list-header>
-            <ion-item>
-              <app-sound-picker
-                [active]="selectedSound"
-                (select)="selectSound($event)"
-              />
-            </ion-item>
-            <ion-item>
-              <ion-icon slot="start" name="musical-notes-outline" />
-              <ion-label>Volume</ion-label>
-              <ion-range
-                slot="end"
-                [value]="audioService.volume"
-                (ionChange)="changeVolume($any($event).detail.value)"
-                [min]="0" [max]="1" [step]="0.05"
-                style="max-width: 160px;"
-              />
-            </ion-item>
-          </ion-list>
+          <div class="compact-setting-item">
+            <span class="setting-header">Gong</span>
+            <ion-select [value]="timerService.intervalMinutes"
+              (ionChange)="changeIntervalMinutes($any($event).detail.value)" interface="popover" class="compact-select">
+              <ion-select-option [value]="0">Aucun</ion-select-option>
+              <ion-select-option [value]="1">Toutes les 1 min</ion-select-option>
+              <ion-select-option [value]="2">Toutes les 2 min</ion-select-option>
+              <ion-select-option [value]="3">Toutes les 3 min</ion-select-option>
+              <ion-select-option [value]="5">Toutes les 5 min</ion-select-option>
+              <ion-select-option [value]="10">Toutes les 10 min</ion-select-option>
+              <ion-select-option [value]="15">Toutes les 15 min</ion-select-option>
+            </ion-select>
+          </div>
         </div>
+
+        <div class="ambience-card">
+          <span class="setting-header ambience-header">Ambiance sonore</span>
+
+          <app-sound-picker [active]="selectedSound" (select)="selectSound($event)" />
+
+          <div class="volume-row">
+            <ion-icon name="musical-notes-outline" class="volume-icon" />
+            <ion-range [value]="audioService.volume" (ionChange)="changeVolume($any($event).detail.value)" [min]="0"
+              [max]="1" [step]="0.05" class="volume-slider" />
+          </div>
+        </div>
+      </div>
       }
     </div>
 
     <!-- Fixed controls at the bottom of the screen -->
     <div class="controls-wrapper">
       @if (status.state === 'idle') {
-        <ion-button (click)="start()" fill="solid" class="btn-start-meditation" id="btn-play">
-          Commencer la méditation
-        </ion-button>
+      <ion-button (click)="start()" fill="solid" class="btn-start-meditation" id="btn-play">
+        Commencer la méditation
+      </ion-button>
       } @else {
-        <div class="controls">
-          @if (status.state === 'preparing') {
-            <ion-button (click)="stop()" shape="round" size="large" fill="outline" id="btn-stop">
-              <ion-icon slot="icon-only" name="stop-outline" />
-            </ion-button>
-          }
-          @if (status.state === 'running') {
-            <ion-button (click)="pause()" shape="round" size="large" fill="outline" id="btn-pause">
-              <ion-icon slot="icon-only" name="pause-outline" />
-            </ion-button>
-          }
-          @if (status.state === 'paused') {
-            <div class="control-group">
-              <ion-button (click)="resume()" shape="round" size="large" fill="solid" id="btn-resume">
-                <ion-icon slot="icon-only" name="play-outline" />
-              </ion-button>
-              <ion-button (click)="stop()" shape="round" size="large" fill="outline" id="btn-stop">
-                <ion-icon slot="icon-only" name="stop-outline" />
-              </ion-button>
-            </div>
-          }
-          @if (status.state === 'completed') {
-            <ion-button (click)="close()" shape="round" size="large" fill="solid" id="btn-finish">
-              <ion-icon slot="start" name="checkmark-outline" />
-              Terminer
-            </ion-button>
-          }
+      <div class="controls">
+        @if (status.state === 'preparing') {
+        <ion-button (click)="stop()" shape="round" size="large" fill="outline" id="btn-stop">
+          <ion-icon slot="icon-only" name="stop-outline" />
+        </ion-button>
+        }
+        @if (status.state === 'running') {
+        <ion-button (click)="pause()" shape="round" size="large" fill="outline" id="btn-pause">
+          <ion-icon slot="icon-only" name="pause-outline" />
+        </ion-button>
+        }
+        @if (status.state === 'paused') {
+        <div class="control-group">
+          <ion-button (click)="resume()" shape="round" size="large" fill="solid" id="btn-resume">
+            <ion-icon slot="icon-only" name="play-outline" />
+          </ion-button>
+          <ion-button (click)="stop()" shape="round" size="large" fill="outline" id="btn-stop">
+            <ion-icon slot="icon-only" name="stop-outline" />
+          </ion-button>
         </div>
+        }
+        @if (status.state === 'completed') {
+        <ion-button (click)="close()" shape="round" size="large" fill="solid" id="btn-finish">
+          <ion-icon slot="start" name="checkmark-outline" />
+          Terminer
+        </ion-button>
+        }
+      </div>
       }
     </div>
   </div>

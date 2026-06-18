@@ -18,7 +18,7 @@ import { TimerService } from '../services/timer.service';
 import { AudioService } from '../services/audio.service';
 import { SessionService } from '../services/session.service';
 import { SettingsService } from '../services/settings.service';
-import { TimerStatus, AmbientSound, Session } from '../models/session.model';
+import { TimerStatus, AmbientSound, Settings } from '../models/session.model';
 import { TimerCircleComponent } from '../components/timer-circle/timer-circle.component';
 import { SoundPickerComponent } from '../components/sound-picker/sound-picker.component';
 
@@ -51,7 +51,7 @@ export class TimerPage implements OnInit, OnDestroy {
   selectedSound: AmbientSound = 'silence';
   
   private sub?: Subscription;
-  private sessionsSub?: Subscription;
+  private settingsSub?: Subscription;
   private sessionSaved = false;
   private initialConfigApplied = false;
 
@@ -73,11 +73,11 @@ export class TimerPage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Subscribe to sessions to find the most frequently selected configuration
-    this.sessionsSub = this.sessionService.sessions.subscribe((sessions) => {
-      if (sessions.length >= 0 && !this.initialConfigApplied) {
+    // Subscribe to settings to apply the default configuration
+    this.settingsSub = this.settingsService.settings.subscribe((settings) => {
+      if (!this.initialConfigApplied) {
         this.initialConfigApplied = true;
-        this.applyMostFrequentSelection(sessions);
+        this.applyDefaultSettings(settings);
       }
     });
 
@@ -120,7 +120,7 @@ export class TimerPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
-    this.sessionsSub?.unsubscribe();
+    this.settingsSub?.unsubscribe();
     this.audioService.stop();
   }
 
@@ -193,54 +193,15 @@ export class TimerPage implements OnInit, OnDestroy {
     }
   }
 
-  private applyMostFrequentSelection(sessions: Session[]): void {
-    const completed = sessions.filter((s) => s.completed);
-    const settings = this.settingsService.snapshot;
-
-    // Apply default start delay and interval settings
+  private applyDefaultSettings(settings: Settings): void {
+    this.timerService.setDuration(settings.defaultDuration);
     this.timerService.setStartDelay(settings.startDelay ?? 0);
     this.timerService.setIntervalMinutes(settings.intervalMinutes ?? 0);
 
-    if (completed.length === 0) {
-      // Fallback to user settings defaults
-      this.timerService.setDuration(settings.defaultDuration);
-      this.selectedSound = settings.defaultSound;
-      if (settings.defaultSound !== 'silence') {
-        this.audioService.play(settings.defaultSound);
-      }
-      return;
-    }
-
-    // Determine the most frequent duration (in minutes)
-    const durations = completed.map((s) => Math.round(s.duration / 60));
-    const mostFreqDur = this.getMostFrequent(durations);
-    this.timerService.setDuration(mostFreqDur !== null ? mostFreqDur : settings.defaultDuration);
-
-    // Determine the most frequent sound
-    const sounds = completed.map((s) => s.sound as AmbientSound);
-    const mostFreqSound = this.getMostFrequent(sounds);
-    this.selectedSound = mostFreqSound !== null ? mostFreqSound : settings.defaultSound;
-
-    // Start playing the preferred sound immediately if not silence
+    this.selectedSound = settings.defaultSound;
     if (this.selectedSound !== 'silence') {
       this.audioService.play(this.selectedSound);
     }
-  }
-
-  private getMostFrequent<T>(arr: T[]): T | null {
-    if (arr.length === 0) return null;
-    const counts = new Map<T, number>();
-    let maxItem = arr[0];
-    let maxCount = 0;
-    for (const item of arr) {
-      const count = (counts.get(item) || 0) + 1;
-      counts.set(item, count);
-      if (count > maxCount) {
-        maxCount = count;
-        maxItem = item;
-      }
-    }
-    return maxItem;
   }
 
   private async saveSession(s: TimerStatus): Promise<void> {

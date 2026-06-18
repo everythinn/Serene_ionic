@@ -1,4 +1,6 @@
 .timer-container {
+  --timer-circle-size: 260px;
+  --timer-circle-padding: var(--space-6, 24px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -82,30 +84,160 @@ ion-button[fill="outline"] {
 .timer-settings {
   width: 100%;
   max-width: 480px;
+}
 
-  ion-list {
-    background: transparent;
-    margin-bottom: var(--space-4, 16px);
+// Compact settings row (three items: Durée, Départ, Gong)
+.compact-settings-row {
+  display: flex;
+  width: 100%;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-2, 8px);
+}
+
+.compact-setting-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-surface-light, #ffffff);
+  border: 1px solid var(--color-border-light, #e1e1e1);
+  border-radius: 12px;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.setting-header {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-text-tertiary-light, #777777);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.compact-select {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 2px;
+  --padding-bottom: 2px;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary-light, #111111);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px dotted var(--color-text-tertiary-light, #777777);
+  padding-bottom: 2px;
+  transition: border-bottom-color var(--duration-fast, 150ms) ease;
+
+  &:hover, &:focus {
+    border-bottom-color: var(--color-text-primary-light, #111111);
   }
 
-  ion-list-header {
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+  &::part(placeholder), &::part(text) {
+    text-align: center;
+    width: 100%;
+  }
+
+  &::part(icon) {
+    display: none; // Hide default icon in favor of custom caret
+  }
+
+  &::after {
+    content: '▼';
+    font-size: 7px;
+    margin-left: 4px;
     color: var(--color-text-tertiary-light, #777777);
-    padding-left: 0;
-  }
-
-  ion-item {
-    --background: var(--color-surface-light, #ffffff);
-    --border-color: var(--color-border-light, #e1e1e1);
-    --border-radius: 12px;
-    --padding-start: 16px;
-    --inner-padding-end: 16px;
-    margin-bottom: var(--space-2, 8px);
-    border-radius: 12px;
-    overflow: hidden;
+    pointer-events: none;
+    display: inline-block;
+    vertical-align: middle;
   }
 }
+
+// Ambience Card
+.ambience-card {
+  width: 100%;
+  background: var(--color-surface-light, #ffffff);
+  border: 1px solid var(--color-border-light, #e1e1e1);
+  border-radius: 16px;
+  padding: 12px var(--space-4, 16px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3, 12px);
+}
+
+.ambience-header {
+  margin-bottom: 2px;
+  align-self: flex-start;
+}
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  margin-top: 4px;
+  width: 100%;
+}
+
+.volume-icon {
+  font-size: 18px;
+  color: var(--color-text-secondary-light, #444444);
+}
+
+.volume-slider {
+  flex: 1;
+  padding: 0;
+  --bar-background: var(--color-border-light, #e1e1e1);
+  --bar-background-active: var(--color-text-primary-light, #111111);
+  --knob-background: var(--color-text-primary-light, #111111);
+  --knob-size: 16px;
+  --bar-height: 3px;
+}
+
+// ---------------------------------------------------------------------------
+// Responsiveness
+// ---------------------------------------------------------------------------
+
+@media (max-height: 760px), (max-width: 380px) {
+  .timer-container {
+    --timer-circle-size: 185px;
+    --timer-circle-padding: var(--space-3, 12px);
+    padding: var(--space-2, 8px);
+  }
+  
+  .controls-wrapper {
+    padding-bottom: var(--space-3, 12px);
+    margin-top: var(--space-2, 8px);
+  }
+
+  .btn-start-meditation {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .ambience-card {
+    margin-top: var(--space-2, 8px) !important;
+    padding: 10px 12px !important;
+  }
+
+  .compact-settings-row {
+    gap: 8px !important;
+    margin-bottom: var(--space-2, 8px) !important;
+  }
+
+  .compact-setting-item {
+    padding: 8px !important;
+  }
+}
+

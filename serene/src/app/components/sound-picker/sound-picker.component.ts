@@ -44,6 +44,7 @@ interface SoundOption {
       flex-wrap: wrap;
       gap: var(--space-2, 8px);
       padding: var(--space-2, 8px) 0;
+      width: 100%;
     }
 
     .sound-chip {

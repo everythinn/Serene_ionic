@@ -39,12 +39,12 @@ import { TimerStatus } from '../../models/session.model';
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: var(--space-6, 24px);
+      padding: var(--timer-circle-padding, var(--space-6, 24px));
     }
 
     .timer-svg {
-      width: 260px;
-      height: 260px;
+      width: var(--timer-circle-size, 260px);
+      height: var(--timer-circle-size, 260px);
       filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.08));
     }
 
