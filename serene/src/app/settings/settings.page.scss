@@ -27,3 +27,33 @@ ion-item {
   border-radius: 12px;
   overflow: hidden;
 }
+
+.auth-segment-item {
+  --background: transparent;
+  margin-bottom: 12px;
+}
+
+.auth-segment {
+  width: 100%;
+}
+
+.auth-btn-item {
+  --background: transparent;
+  margin-top: 12px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  --border-radius: 12px;
+  margin: 0;
+}
+
+.error-item {
+  --background: transparent;
+  font-size: 14px;
+}
+
+.success-item {
+  --background: transparent;
+  font-size: 14px;
+}

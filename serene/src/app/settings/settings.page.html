@@ -27,6 +27,88 @@
       </ion-item>
     </ion-list>
 
+    <!-- Compte -->
+    <ion-list>
+      <ion-list-header>Mon Compte</ion-list-header>
+      
+      <!-- Logged In View -->
+      <ng-container *ngIf="isLoggedIn; else authForm">
+        <ion-item>
+          <ion-icon slot="start" name="person-outline" color="primary" />
+          <ion-label>
+            <h3>Connecté</h3>
+            <p>{{ username }}</p>
+          </ion-label>
+          <ion-button slot="end" fill="outline" color="danger" size="small" (click)="logout()" id="btn-logout">
+            <ion-icon slot="start" name="log-out-outline" />
+            Déconnexion
+          </ion-button>
+        </ion-item>
+      </ng-container>
+
+      <!-- Logged Out Auth Form -->
+      <ng-template #authForm>
+        <ion-item lines="none" class="auth-segment-item">
+          <ion-segment [value]="authMode" (ionChange)="authMode = $any($event).detail.value" class="auth-segment">
+            <ion-segment-button value="login" id="segment-btn-login">
+              <ion-label>Connexion</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="register" id="segment-btn-register">
+              <ion-label>Inscription</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="person-outline" />
+          <ion-input
+            type="text"
+            placeholder="Nom d'utilisateur"
+            [(ngModel)]="authUsername"
+            name="username"
+            required
+            id="input-username"
+          />
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="lock-closed-outline" />
+          <ion-input
+            type="password"
+            placeholder="Mot de passe"
+            [(ngModel)]="authPassword"
+            name="password"
+            required
+            id="input-password"
+          />
+        </ion-item>
+
+        <ion-item *ngIf="authError" lines="none" class="error-item">
+          <ion-label color="danger" class="ion-text-wrap">{{ authError }}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="authSuccess" lines="none" class="success-item">
+          <ion-label color="success" class="ion-text-wrap">{{ authSuccess }}</ion-label>
+        </ion-item>
+
+        <ion-item lines="none" class="auth-btn-item">
+          <ion-button
+            expand="block"
+            size="default"
+            class="auth-submit-btn"
+            [disabled]="authLoading"
+            (click)="handleAuthSubmit()"
+            id="btn-auth-submit"
+          >
+            <span *ngIf="!authLoading">
+              {{ authMode === 'login' ? 'Se connecter' : 'S\'inscrire' }}
+            </span>
+            <ion-spinner *ngIf="authLoading" name="crescent" size="small" />
+          </ion-button>
+        </ion-item>
+      </ng-template>
+    </ion-list>
+
     <!-- Defaults -->
     <ion-list>
       <ion-list-header>Valeurs par défaut</ion-list-header>
